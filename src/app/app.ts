@@ -1,12 +1,19 @@
 import type { Express, Request, Response } from "express";
 import express from "express";
+
 import { createUserModule } from "../modules/users/user.composition.js";
+import { createAddressModule } from "../modules/Address/address.composition.js";
+import { authenticate } from "../shared/middlewares/auth.middleware.js";
+import { authorizeAdmin } from "../shared/middlewares/authorize.middleware.js";
+
+const API_PREFIX = "/api/v1";
 
 export class App {
   private readonly app: Express;
 
   constructor() {
     this.app = express();
+
     this.initializeMiddlewares();
     this.initializeRoutes();
     this.initializeErrorHandling();
@@ -18,10 +25,22 @@ export class App {
   }
 
   private initializeRoutes(): void {
+    // Create feature modules
     const { userRouter } = createUserModule();
 
-    this.app.use("/api/v1/users", userRouter);
+    const { addressRouter } = createAddressModule(authenticate, authorizeAdmin);
 
+    // const { mealRouter } = createMealModule();
+
+    // const { planRouter } = createPlanModule();
+
+    // Register feature routes
+    this.app.use(`${API_PREFIX}/users`, userRouter);
+    this.app.use(`${API_PREFIX}/addresses`, addressRouter);
+    // this.app.use(`${API_PREFIX}/meals`, mealRouter);
+    // this.app.use(`${API_PREFIX}/plans`, planRouter);
+
+    // Health check
     this.app.get("/health", (_req: Request, res: Response) => {
       res.status(200).json({
         success: true,
@@ -31,8 +50,8 @@ export class App {
   }
 
   private initializeErrorHandling(): void {
-    // Register your not-found middleware and
-    // centralized error handler here.
+    // Register not-found middleware
+    // Register centralized error handler
   }
 
   public getExpressInstance(): Express {
