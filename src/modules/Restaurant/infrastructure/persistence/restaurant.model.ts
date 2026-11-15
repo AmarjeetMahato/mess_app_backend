@@ -1,7 +1,8 @@
 import type { Model } from "mongoose";
-import { restaurantSchema, type IRestaurant } from "./restaurant.schema.js";
 import mongoose from "mongoose";
+import type { IRestaurant } from "./restaurant.interface.js";
+import { restaurantSchema } from "./restaurant.schema.js";
 
-export const Restaurant: Model<IRestaurant> =
-  mongoose.models["Restaurant"] ||
+export const RestaurantModel: Model<IRestaurant> =
+  mongoose.models["Restaurant"] ??
   mongoose.model<IRestaurant>("Restaurant", restaurantSchema);
