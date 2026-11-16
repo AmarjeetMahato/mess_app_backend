@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { slugSchema, phoneSchema, timeSchema } from "./restaurant.dto.js";
+import { slugSchema, phoneSchema, timeSchema } from "../restaurant.dto.js";
 
 // CREATE RESTAURANT
 export const createRestaurantSchema = z
