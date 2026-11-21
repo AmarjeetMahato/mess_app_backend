@@ -7,9 +7,9 @@ import type { CreateAddressDTO } from "../../application/dto/requests/create-add
 import type { UpdateAddressDTO } from "../../application/dto/requests/update-address.dto.js";
 import type { AddressQuery } from "../../domain/types/address.repository.types.js";
 import type {
-  AuthenticatedAddressRequest,
   AuthenticatedRequest,
-} from "../../domain/types/address.controller.types.js";
+  AuthenticatedParamsRequest,
+} from "../../../../shared/types/authenticated-request.type.js";
 
 @injectable()
 export class AddressController {
@@ -44,7 +44,7 @@ export class AddressController {
 
   // USER: GET ADDRESS BY ID
   getAddressById = async (
-    req: AuthenticatedAddressRequest,
+    req: AuthenticatedParamsRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -69,7 +69,7 @@ export class AddressController {
 
   // USER: GET ALL USER ADDRESSES
   getUserAddresses = async (
-    req: AuthenticatedAddressRequest,
+    req: AuthenticatedParamsRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -139,7 +139,7 @@ export class AddressController {
 
   // USER: UPDATE ADDRESS
   updateAddress = async (
-    req: AuthenticatedAddressRequest,
+    req: AuthenticatedParamsRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -165,7 +165,7 @@ export class AddressController {
 
   // USER: SET DEFAULT ADDRESS
   setDefaultAddress = async (
-    req: AuthenticatedAddressRequest,
+    req: AuthenticatedParamsRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -190,7 +190,7 @@ export class AddressController {
 
   // USER: DELETE ADDRESS
   deleteAddress = async (
-    req: AuthenticatedAddressRequest,
+    req: AuthenticatedParamsRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {

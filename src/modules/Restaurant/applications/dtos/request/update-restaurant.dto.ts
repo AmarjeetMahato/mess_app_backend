@@ -1,5 +1,5 @@
 import z from "zod";
-import { createRestaurantSchema } from "./request/create-restaurant.dto.js";
+import { createRestaurantSchema } from "./create-restaurant.dto.js";
 
 // UPDATE RESTAURANT
 export const updateRestaurantSchema = createRestaurantSchema

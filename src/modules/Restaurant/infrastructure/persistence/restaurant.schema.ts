@@ -39,6 +39,44 @@ export const restaurantSchema = new Schema<IRestaurant>(
     ratingCount: { type: Number, default: 0, min: 0 },
 
     imageUrl: { type: String, default: "" },
+
+    isDeleted: { type: Boolean, default: false, index: true },
+
+    deletedAt: { type: Date, default: null },
   },
   { timestamps: true, versionKey: false },
 );
+
+// ============ PRODUCTION INDEXES ============
+
+// 1. Owner's restaurants list - most common query
+// find({ ownerId, isDeleted: false })
+restaurantSchema.index({ ownerId: 1, isDeleted: 1 });
+
+// 2. Customer feed / Home page - THE most important query
+// find({ isActive: true, isDeleted: false, isOpen: true, zoneCodes: "BISTUPUR" }).sort({ ratingAvg: -1 })
+restaurantSchema.index({
+  isActive: 1,
+  isDeleted: 1,
+  isOpen: 1,
+  zoneCodes: 1,
+  ratingAvg: -1,
+});
+
+// 3. Zone-based search
+// find({ zoneCodes: "KADMA", isDeleted: false })
+restaurantSchema.index({ zoneCodes: 1, isDeleted: 1 });
+
+// 4. Search by name / description
+restaurantSchema.index({ name: "text", description: "text" });
+
+// 5. Top rated in a zone
+// find({ zoneCodes: ..., isDeleted: false }).sort({ ratingAvg: -1, ratingCount: -1 })
+restaurantSchema.index({ zoneCodes: 1, ratingAvg: -1, ratingCount: -1 });
+
+// 6. Soft-deleted cleanup job
+// find({ isDeleted: true, deletedAt: { $lt: ... } })
+restaurantSchema.index({ isDeleted: 1, deletedAt: 1 });
+
+// 7. Sorting by newest
+restaurantSchema.index({ createdAt: -1 });

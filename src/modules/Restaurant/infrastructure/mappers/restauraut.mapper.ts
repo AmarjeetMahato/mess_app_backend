@@ -23,6 +23,8 @@ export class RestaurantMapper {
       ratingAvg: document.ratingAvg,
       ratingCount: document.ratingCount,
       imageUrl: document.imageUrl,
+      isDeleted: document.isDeleted,
+      deletedAt: document.deletedAt,
       createdAt: document.createdAt,
       updatedAt: document.updatedAt,
     });

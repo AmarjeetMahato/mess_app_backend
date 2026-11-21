@@ -19,6 +19,162 @@ export class RestaurantRepository implements IRestaurantRepository {
     @inject(TOKENS.RESTAURANT_MODEL)
     private readonly restaurantModel: MongoModel<IRestaurant>,
   ) {}
+  // Soft delete
+  async softDeleteById(restaurantId: string): Promise<RestaurantEntity | null> {
+    const restaurant = await this.restaurantModel
+      .findOneAndUpdate(
+        {
+          _id: new Types.ObjectId(restaurantId),
+          isDeleted: false,
+        },
+        {
+          $set: {
+            isDeleted: true,
+            deletedAt: new Date(),
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        },
+      )
+      .exec();
+
+    return restaurant ? RestaurantMapper.toDomain(restaurant) : null;
+  }
+
+  async softDeleteByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<RestaurantEntity | null> {
+    const restaurant = await this.restaurantModel
+      .findOneAndUpdate(
+        {
+          _id: new Types.ObjectId(restaurantId),
+          ownerId: new Types.ObjectId(ownerId),
+          isDeleted: false,
+        },
+        {
+          $set: {
+            isDeleted: true,
+            deletedAt: new Date(),
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        },
+      )
+      .exec();
+
+    return restaurant ? RestaurantMapper.toDomain(restaurant) : null;
+  }
+
+  // Restore soft-deleted restaurant
+  async restoreById(restaurantId: string): Promise<RestaurantEntity | null> {
+    const restaurant = await this.restaurantModel
+      .findOneAndUpdate(
+        {
+          _id: new Types.ObjectId(restaurantId),
+          isDeleted: true,
+        },
+        {
+          $set: {
+            isDeleted: false,
+            deletedAt: null,
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        },
+      )
+      .exec();
+
+    return restaurant ? RestaurantMapper.toDomain(restaurant) : null;
+  }
+
+  async restoreByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<RestaurantEntity | null> {
+    const restaurant = await this.restaurantModel
+      .findOneAndUpdate(
+        {
+          _id: new Types.ObjectId(restaurantId),
+          ownerId: new Types.ObjectId(ownerId),
+          isDeleted: true,
+        },
+        {
+          $set: {
+            isDeleted: false,
+            deletedAt: null,
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        },
+      )
+      .exec();
+
+    return restaurant ? RestaurantMapper.toDomain(restaurant) : null;
+  }
+
+  // Permanently delete
+  async permanentlyDeleteById(restaurantId: string): Promise<boolean> {
+    const result = await this.restaurantModel
+      .deleteOne({
+        _id: new Types.ObjectId(restaurantId),
+        isDeleted: true,
+      })
+      .exec();
+
+    return result.deletedCount > 0;
+  }
+
+  async permanentlyDeleteByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<boolean> {
+    const result = await this.restaurantModel
+      .deleteOne({
+        _id: new Types.ObjectId(restaurantId),
+        ownerId: new Types.ObjectId(ownerId),
+        isDeleted: true,
+      })
+      .exec();
+
+    return result.deletedCount > 0;
+  }
+
+  // Find deleted restaurants
+  async findDeletedById(
+    restaurantId: string,
+  ): Promise<RestaurantEntity | null> {
+    const restaurant = await this.restaurantModel
+      .findOne({
+        _id: new Types.ObjectId(restaurantId),
+        isDeleted: true,
+      })
+      .exec();
+
+    return restaurant ? RestaurantMapper.toDomain(restaurant) : null;
+  }
+
+  async findDeletedByOwnerId(ownerId: string): Promise<RestaurantEntity[]> {
+    const restaurants = await this.restaurantModel
+      .find({
+        ownerId: new Types.ObjectId(ownerId),
+        isDeleted: true,
+      })
+      .sort({ deletedAt: -1 })
+      .exec();
+
+    return restaurants.map((restaurant) =>
+      RestaurantMapper.toDomain(restaurant),
+    );
+  }
 
   /**
    * Create a restaurant.

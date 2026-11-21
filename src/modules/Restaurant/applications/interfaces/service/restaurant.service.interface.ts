@@ -49,4 +49,26 @@ export interface IRestaurantService {
     params: RestaurantParamsDTO,
     data: UpdateRestaurantActiveStatusDTO,
   ): Promise<RestaurantResponseDTO>;
+
+  // Soft delete
+  deleteRestaurant(params: RestaurantParamsDTO, ownerId: string): Promise<void>;
+
+  // Restore soft-deleted restaurant
+  restoreRestaurant(
+    params: RestaurantParamsDTO,
+    ownerId: string,
+  ): Promise<RestaurantResponseDTO>;
+
+  // Permanently delete
+  permanentlyDeleteRestaurant(
+    params: RestaurantParamsDTO,
+    ownerId: string,
+  ): Promise<void>;
+
+  // Get deleted restaurants
+  getDeletedRestaurantById(
+    params: RestaurantParamsDTO,
+  ): Promise<RestaurantResponseDTO>;
+
+  getMyDeletedRestaurants(ownerId: string): Promise<RestaurantResponseDTO[]>;
 }

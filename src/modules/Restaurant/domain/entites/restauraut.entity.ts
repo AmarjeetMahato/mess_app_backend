@@ -17,6 +17,8 @@ export interface RestaurantEntityProps {
   ratingAvg: number;
   ratingCount: number;
   imageUrl: string;
+  isDeleted: boolean;
+  deletedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -94,6 +96,14 @@ export class RestaurantEntity {
 
   get imageUrl(): string {
     return this.props.imageUrl;
+  }
+
+  get isDeleted(): boolean {
+    return this.props.isDeleted;
+  }
+
+  get deletedAt(): Date | null {
+    return this.props.deletedAt;
   }
 
   get createdAt(): Date {

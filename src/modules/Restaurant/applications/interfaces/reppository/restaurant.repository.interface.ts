@@ -47,4 +47,33 @@ export interface IRestaurantRepository {
     restaurantId: string,
     isActive: boolean,
   ): Promise<RestaurantEntity | null>;
+
+  // Soft delete
+  softDeleteById(restaurantId: string): Promise<RestaurantEntity | null>;
+
+  softDeleteByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<RestaurantEntity | null>;
+
+  // Restore soft-deleted restaurant
+  restoreById(restaurantId: string): Promise<RestaurantEntity | null>;
+
+  restoreByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<RestaurantEntity | null>;
+
+  // Permanent delete
+  permanentlyDeleteById(restaurantId: string): Promise<boolean>;
+
+  permanentlyDeleteByIdAndOwnerId(
+    restaurantId: string,
+    ownerId: string,
+  ): Promise<boolean>;
+
+  // Deleted restaurant queries
+  findDeletedById(restaurantId: string): Promise<RestaurantEntity | null>;
+
+  findDeletedByOwnerId(ownerId: string): Promise<RestaurantEntity[]>;
 }

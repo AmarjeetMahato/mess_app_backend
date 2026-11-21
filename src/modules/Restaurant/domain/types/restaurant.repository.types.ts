@@ -1,26 +1,36 @@
-import type { RestaurantEntityProps } from "../entites/restauraut.entity.js";
+import type {
+  RestaurantEntity,
+  RestaurantEntityProps,
+} from "../entites/restauraut.entity.js";
 
 export type RestaurantCreateInput = Omit<
   RestaurantEntityProps,
-  "id" | "ratingAvg" | "ratingCount" | "createdAt" | "updatedAt"
+  | "id"
+  | "ratingAvg"
+  | "ratingCount"
+  | "createdAt"
+  | "updatedAt"
+  | "isDeleted"
+  | "deletedAt"
 >;
 
-export type RestaurantUpdateInput = Partial<
-  Omit<RestaurantCreateInput, "ownerId" | "isOpen" | "isActive">
->;
+export type RestaurantUpdateInput = {
+  [K in keyof Omit<RestaurantCreateInput, "ownerId" | "isOpen" | "isActive">]?:
+    RestaurantCreateInput[K] | undefined;
+};
 
 export interface RestaurantQuery {
   page: number;
   limit: number;
-  search?: string;
-  ownerId?: string;
-  zoneCode?: string;
-  isOpen?: boolean;
-  isActive?: boolean;
+  search?: string | undefined;
+  ownerId?: string | undefined;
+  zoneCode?: string | undefined;
+  isOpen?: "true" | "false" | undefined;
+  isActive?: "true" | "false" | undefined;
 }
 
 export interface PaginatedRestaurants {
-  items: RestaurantEntityProps[];
+  items: RestaurantEntity[];
   total: number;
   page: number;
   limit: number;
