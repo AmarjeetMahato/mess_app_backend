@@ -27,3 +27,11 @@ export type AuthenticatedParamsQueryRequest<
   query: Query;
   user: { userId: string };
 };
+
+export type ParamsQueryRequest<
+  Params extends ParamsDictionary = ParamsDictionary,
+  Query extends object = Record<string, unknown>,
+> = Omit<Request, "params" | "query"> & {
+  params: Params;
+  query: Query;
+};

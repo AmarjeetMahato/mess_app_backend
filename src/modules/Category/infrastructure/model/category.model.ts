@@ -1,6 +1,7 @@
 import mongoose, { Model } from "mongoose";
-import { categorySchema, type ICategory } from "./category.schema.js";
+import type { ICategory } from "./category.interface.js";
+import { categorySchema } from "./category.schema.js";
 
 export const CategoryModel: Model<ICategory> =
-  mongoose.models["Cart"] ??
+  mongoose.models["Category"] ??
   mongoose.model<ICategory>("Category", categorySchema);
