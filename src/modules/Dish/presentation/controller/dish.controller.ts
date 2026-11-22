@@ -4,6 +4,7 @@ import type { IDishService } from "../../application/interfaces/service/dish.ser
 import type { Request, Response, NextFunction } from "express";
 import type {
   AuthenticatedParamsRequest,
+  AuthenticatedQueryRequest,
   ParamsQueryRequest,
 } from "../../../../shared/types/authenticated-request.type.js";
 import type { DishQueryDTO } from "../../application/dtos/request/query-dish.dto.js";
@@ -205,7 +206,7 @@ export class DishController {
   };
 
   getAllDishesForAdmin = async (
-    req: Request,
+    req: AuthenticatedQueryRequest,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
