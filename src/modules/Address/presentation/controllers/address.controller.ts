@@ -50,7 +50,7 @@ export class AddressController {
   ): Promise<void> => {
     try {
       const { userId } = req.user;
-      const { addressId } = req.params;
+      const addressId = req.params["addressId"] as string;
 
       const address = await this.addressService.getAddressById(
         addressId,
@@ -145,7 +145,7 @@ export class AddressController {
   ): Promise<void> => {
     try {
       const { userId } = req.user;
-      const { addressId } = req.params;
+      const addressId = req.params["addressId"] as string;
 
       const address = await this.addressService.updateAddress(
         addressId,
@@ -171,7 +171,7 @@ export class AddressController {
   ): Promise<void> => {
     try {
       const { userId } = req.user;
-      const { addressId } = req.params;
+      const addressId = req.params["addressId"] as string;
 
       const address = await this.addressService.setDefaultAddress(
         addressId,
@@ -196,7 +196,7 @@ export class AddressController {
   ): Promise<void> => {
     try {
       const { userId } = req.user;
-      const { addressId } = req.params;
+      const addressId = req.params["addressId"] as string;
 
       await this.addressService.deleteAddress(addressId, userId);
 
