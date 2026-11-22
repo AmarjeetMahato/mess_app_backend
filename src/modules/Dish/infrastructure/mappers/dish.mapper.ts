@@ -195,6 +195,10 @@ export class DishMapper {
       entity.name = dto.name;
     }
 
+    if (dto.slug !== undefined) {
+      entity.slug = dto.slug;
+    }
+
     if (dto.description !== undefined) {
       entity.description = dto.description;
     }

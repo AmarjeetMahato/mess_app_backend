@@ -68,4 +68,8 @@ export const updateDishSortOrderSchema = z.object({
     .min(0, { message: "Sort order cannot be negative" }),
 });
 
+export type UpdateDishEntityData = UpdateDishDTO & {
+  slug: string;
+};
+
 export type UpdateDishSortOrderDTO = z.infer<typeof updateDishSortOrderSchema>;

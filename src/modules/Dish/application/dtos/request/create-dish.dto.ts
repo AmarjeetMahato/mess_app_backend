@@ -29,6 +29,13 @@ export const createDishSchema = z
     images: imagesSchema.default([]),
     vegType: vegTypeSchema.default(VegType.VEG),
 
+    slug: z
+      .string({
+        error: "Slug must be a valid string",
+      })
+      .min(1, "Slug is required")
+      .max(150, "Slug cannot exceed 150 characters"),
+
     calories: z
       .number()
       .int()
@@ -77,10 +84,3 @@ export const createDishSchema = z
   });
 
 export type CreateDishDTO = z.infer<typeof createDishSchema>;
-
-
-
-
-
-
-
