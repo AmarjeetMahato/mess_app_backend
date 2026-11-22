@@ -1,33 +1,7 @@
 import mongoose, { Document, Schema } from "mongoose";
+import type { IDish } from "./dist.interface.js";
 import { VegType } from "../../../../shared/enums/comman.js";
-export interface IDish extends Document {
-  restaurantId: mongoose.Types.ObjectId;
-  categoryId: mongoose.Types.ObjectId;
-  name: string;
-  slug: string;
-  description: string;
-  price: number;
-  mrp: number;
-  imageUrl: string;
-  images: string[];
-  vegType: VegType;
-  isVeg: boolean;
-  calories: number;
-  protein: string;
-  spiceLevel: "Mild" | "Medium" | "Spicy";
-  prepTimeMinutes: number;
-  serves: string;
-  ingredients: string[];
-  allergens: string[];
-  isAvailable: boolean;
-  isRecommended: boolean;
-  sortOrder: number;
-  ratingAvg: number;
-  ratingCount: number;
-  totalOrdered: number;
-  createdAt: Date;
-  updatedAt: Date;
-}
+
 export const dishSchema = new Schema<IDish>(
   {
     restaurantId: {
@@ -72,6 +46,30 @@ export const dishSchema = new Schema<IDish>(
     ratingAvg: { type: Number, default: 0 },
     ratingCount: { type: Number, default: 0 },
     totalOrdered: { type: Number, default: 0 },
+    createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+
+    updatedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    deletedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    deletedAt: {
+      type: Date,
+      default: null,
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   { timestamps: true },
 );
