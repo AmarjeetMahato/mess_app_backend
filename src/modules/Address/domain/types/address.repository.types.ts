@@ -1,8 +1,6 @@
 import type { AdminAddressResponse } from "../../application/dto/responses/admin-address.response.js";
-import {
-  AddressEntity,
-  type AddressLabel,
-} from "../entities/address.entity.js";
+import type { AddressLabel } from "../entities/address.entity.interface.js";
+import { AddressEntity } from "../entities/address.entity.js";
 
 export interface AddressCreateInput {
   userId: string;

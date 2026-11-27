@@ -1,11 +1,9 @@
 import { Types } from "mongoose";
-import {
-  AddressEntity,
-  type AddressEntityProps,
-} from "../../domain/entities/address.entity.js";
+import { AddressEntity } from "../../domain/entities/address.entity.js";
 import type { IAddress } from "../persistence/address.schema.js";
 import type { AdminAddressResponse } from "../../application/dto/responses/admin-address.response.js";
 import type { UserAddressResponse } from "../../application/dto/responses/user-address.response.js";
+import type { AddressEntityProps } from "../../domain/entities/address.entity.interface.js";
 
 export class AddressMapper {
   static toDomain(document: IAddress): AddressEntity {
