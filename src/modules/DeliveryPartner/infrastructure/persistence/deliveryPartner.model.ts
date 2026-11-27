@@ -1,8 +1,6 @@
 import mongoose, { Model } from "mongoose";
-import {
-  deliveryPartnerSchema,
-  type IDeliveryPartner,
-} from "./deliveryPartner.schema.js";
+import { deliveryPartnerSchema } from "./deliveryPartner.schema.js";
+import type { IDeliveryPartner } from "./deliveryPatner.interface.js";
 
 export const DeliveryPartner: Model<IDeliveryPartner> =
   mongoose.models["DeliveryPartner"] ??

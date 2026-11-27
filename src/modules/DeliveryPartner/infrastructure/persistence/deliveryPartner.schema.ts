@@ -1,20 +1,6 @@
-import mongoose, { Document, Schema } from "mongoose";
-export interface IDeliveryPartner extends Document {
-  userId: mongoose.Types.ObjectId;
-  vehicleType: string;
-  vehicleNumber: string;
-  licenseNumber: string;
-  isOnline: boolean;
-  isAvailable: boolean;
-  currentLat?: number;
-  currentLng?: number;
-  totalDeliveries: number;
-  ratingAvg: number;
-  ratingCount: number;
-  isVerified: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import mongoose, { Schema } from "mongoose";
+import type { IDeliveryPartner } from "./deliveryPatner.interface.js";
+
 export const deliveryPartnerSchema = new Schema<IDeliveryPartner>(
   {
     userId: {
@@ -35,6 +21,14 @@ export const deliveryPartnerSchema = new Schema<IDeliveryPartner>(
     ratingAvg: { type: Number, default: 0 },
     ratingCount: { type: Number, default: 0 },
     isVerified: { type: Boolean, default: false },
+    createdBy: { type: Schema.Types.ObjectId, ref: "User" },
+    updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
+    verifiedBy: { type: Schema.Types.ObjectId, ref: "User" },
+    verifiedAt: { type: Date },
+    isSuspended: { type: Boolean, default: false, index: true },
+    suspendedAt: Date,
+    suspendedBy: { type: Schema.Types.ObjectId, ref: "User" },
+    suspensionReason: { type: String, default: "" },
   },
   { timestamps: true },
 );
