@@ -5,6 +5,7 @@ import { createUserModule } from "../modules/users/user.composition.js";
 import { createAddressModule } from "../modules/Address/address.composition.js";
 import { authenticate } from "../shared/middlewares/auth.middleware.js";
 import { authorizeAdmin } from "../shared/middlewares/authorize.middleware.js";
+import { createMessPlanModule } from "../modules/MessPlan/messPlan.compostion.js";
 
 const API_PREFIX = "/api/v1";
 
@@ -27,17 +28,18 @@ export class App {
   private initializeRoutes(): void {
     // Create feature modules
     const { userRouter } = createUserModule();
-
     const { addressRouter } = createAddressModule(authenticate, authorizeAdmin);
-
-    // const { mealRouter } = createMealModule();
+    const { messPlanRoute } = createMessPlanModule(
+      authenticate,
+      authorizeAdmin,
+    );
 
     // const { planRouter } = createPlanModule();
 
     // Register feature routes
     this.app.use(`${API_PREFIX}/users`, userRouter);
     this.app.use(`${API_PREFIX}/addresses`, addressRouter);
-    // this.app.use(`${API_PREFIX}/meals`, mealRouter);
+    this.app.use(`${API_PREFIX}/mess`, messPlanRoute);
     // this.app.use(`${API_PREFIX}/plans`, planRouter);
 
     // Health check
