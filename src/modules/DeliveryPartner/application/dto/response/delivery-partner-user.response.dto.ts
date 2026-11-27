@@ -37,3 +37,17 @@ export interface DeliveryPartnerBaseResponseDTO {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface DeliveryPartnerUserResponseDTO {
+  id: string;
+
+  user: DeliveryPartnerUserSummaryDTO;
+
+  vehicle: DeliveryPartnerVehicleDTO;
+
+  location?: DeliveryPartnerLocationDTO;
+
+  rating: DeliveryPartnerRatingDTO;
+
+  totalDeliveries: number;
+}
