@@ -20,44 +20,11 @@ import type {
 import { DeliveryPartnerEntity } from "../../domain/deliveryPatner.entity.js";
 import type { IDeliveryPartner } from "../persistence/deliveryPatner.interface.js";
 import type { DeliveryPartnerUserResponseDTO } from "../../application/dto/response/delivery-partner-user.response.dto.js";
-
-// ==========================================
-// POPULATED USER TYPE
-// ==========================================
-
-interface PopulatedDeliveryPartnerUser {
-  _id: Types.ObjectId | string;
-  name: string;
-  profileImage?: string;
-}
-
-// ==========================================
-// AUDIT FIELDS
-// ==========================================
-
-type DeliveryPartnerAuditDocument = IDeliveryPartner & {
-  createdBy?: Types.ObjectId | null;
-  updatedBy?: Types.ObjectId | null;
-
-  verifiedBy?: Types.ObjectId | null;
-  verifiedAt?: Date | null;
-
-  rejectionReason?: string | null;
-
-  isSuspended?: boolean;
-  suspendedBy?: Types.ObjectId | null;
-  suspendedAt?: Date | null;
-  suspensionReason?: string | null;
-};
-
-// ==========================================
-// POPULATED LIST ITEM
-// ==========================================
-
-interface DeliveryPartnerWithUser {
-  partner: IDeliveryPartner;
-  user: PopulatedDeliveryPartnerUser;
-}
+import type {
+  PopulatedDeliveryPartnerUser,
+  DeliveryPartnerAuditDocument,
+  DeliveryPartnerWithUser,
+} from "./delivery.mapper.interface.js";
 
 export class DeliveryPartnerMapper {
   // ==========================================

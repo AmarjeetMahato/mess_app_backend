@@ -1,1 +1,1 @@
-export interface IDeliveryPatnerService {}
+export interface IDeliveryPartnerService {}

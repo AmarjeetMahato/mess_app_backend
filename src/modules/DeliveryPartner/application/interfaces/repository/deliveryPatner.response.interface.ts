@@ -4,13 +4,14 @@ import type {
   DeliveryPartnerQueryDTO,
   AvailableDeliveryPartnersQueryDTO,
 } from "../../dto/request/delivery-partner-query.dto.js";
+import type { CreateDeliveryPartnerDTO } from "../../dto/request/delivery-partner-create.dto.js";
 
 export interface IDeliveryPartnerRepository {
   // ==========================================
   // CREATE
   // ==========================================
 
-  create(data: Partial<DeliveryPartnerEntity>): Promise<DeliveryPartnerEntity>;
+  create(data: CreateDeliveryPartnerDTO): Promise<DeliveryPartnerEntity>;
 
   // ==========================================
   // FIND
