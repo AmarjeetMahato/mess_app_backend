@@ -28,6 +28,12 @@ export interface IDeliveryZone {
   deletedAt: Date | null;
   deletedBy: Types.ObjectId | null;
 
+  createdBy: Types.ObjectId | null;
+
+  updatedBy: Types.ObjectId | null;
+
+  isDeleted: boolean;
+
   createdAt: Date;
   updatedAt: Date;
 }

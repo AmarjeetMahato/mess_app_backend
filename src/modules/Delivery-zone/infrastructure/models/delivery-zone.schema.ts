@@ -107,6 +107,23 @@ export const deliveryZoneSchema = new Schema<IDeliveryZone>(
       ref: "User",
       default: null,
     },
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    updatedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   {
     timestamps: true,
@@ -115,8 +132,15 @@ export const deliveryZoneSchema = new Schema<IDeliveryZone>(
 );
 
 // Unique zone code
-deliveryZoneSchema.index({ code: 1 }, { unique: true });
-
+deliveryZoneSchema.index(
+  { code: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      isDeleted: false,
+    },
+  },
+);
 // Geographical lookup
 deliveryZoneSchema.index({
   boundary: "2dsphere",
@@ -133,5 +157,7 @@ deliveryZoneSchema.index({
 deliveryZoneSchema.index({
   city: 1,
   state: 1,
+  country: 1,
   isActive: 1,
+  isDeleted: 1,
 });
