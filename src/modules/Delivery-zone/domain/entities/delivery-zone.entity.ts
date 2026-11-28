@@ -1,35 +1,8 @@
+import type { DeliveryZoneEntityProps } from "./delivery-zone.interface.js";
+
 export interface GeoCoordinates {
   type: "Polygon";
-  coordinates: number[][][];
-}
-
-export interface DeliveryZoneEntityProps {
-  id: string;
-  code: string;
-  name: string;
-  description: string;
-
-  city: string;
-  state: string;
-  country: string;
-
-  postalCodes: string[];
-  boundary: GeoCoordinates;
-
-  deliveryFee: number;
-  freeDeliveryAbove: number | null;
-  minimumOrderAmount: number;
-
-  estimatedDeliveryMinutes: number;
-  priority: number;
-
-  isActive: boolean;
-
-  deletedAt: Date | null;
-  deletedBy: string | null;
-
-  createdAt: Date;
-  updatedAt: Date;
+  coordinates: [number, number][][];
 }
 
 export class DeliveryZoneEntity {
@@ -89,5 +62,17 @@ export class DeliveryZoneEntity {
 
   get deletedBy(): string | null {
     return this.props.deletedBy;
+  }
+
+  get isDeleted(): boolean {
+    return this.props.isDeleted;
+  }
+
+  get createdBy(): string {
+    return this.props.createdBy;
+  }
+
+  get updatedBy(): string | null {
+    return this.props.updatedBy;
   }
 }
