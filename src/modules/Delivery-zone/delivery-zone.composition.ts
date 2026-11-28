@@ -39,5 +39,5 @@ export function createDeliveryZoneModule(
     authorizeAdmin,
   );
 
-  return { restaurantRouter: router };
+  return { deliveryZoneRouter: router };
 }
