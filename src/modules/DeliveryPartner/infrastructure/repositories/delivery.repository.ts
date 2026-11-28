@@ -7,7 +7,7 @@ import type {
   DeliveryPartnerQueryDTO,
   AvailableDeliveryPartnersQueryDTO,
 } from "../../application/dto/request/delivery-partner-query.dto.js";
-import type { DeliveryPartnerEntity } from "../../domain/deliveryPatner.entity.js";
+import type { DeliveryPartnerEntity } from "../../domain/entity/deliveryPatner.entity.js";
 import mongoose, { Types } from "mongoose";
 import { DeliveryPartnerMapper } from "../mappers/delivery.mapper.js";
 import type { CreateDeliveryPartnerDTO } from "../../application/dto/request/delivery-partner-create.dto.js";

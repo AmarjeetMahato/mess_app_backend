@@ -17,7 +17,7 @@ import type {
   DeliveryPartnerSuspensionResponseDTO,
   DeliveryPartnerReactivationResponseDTO,
 } from "../../application/dto/response/elivery-partner-verification.response.dto.js";
-import { DeliveryPartnerEntity } from "../../domain/deliveryPatner.entity.js";
+import { DeliveryPartnerEntity } from "../../domain/entity/deliveryPatner.entity.js";
 import type { IDeliveryPartner } from "../persistence/deliveryPatner.interface.js";
 import type { DeliveryPartnerUserResponseDTO } from "../../application/dto/response/delivery-partner-user.response.dto.js";
 import type {
@@ -25,6 +25,7 @@ import type {
   DeliveryPartnerAuditDocument,
   DeliveryPartnerWithUser,
 } from "./delivery.mapper.interface.js";
+import type { DeliveryPartnerAuditFields } from "../../domain/types/deliveryPartner.types.js";
 
 export class DeliveryPartnerMapper {
   // ==========================================
@@ -42,7 +43,7 @@ export class DeliveryPartnerMapper {
   }
 
   private static getLocation(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): { latitude: number; longitude: number } | undefined {
     if (doc.currentLat == null || doc.currentLng == null) {
       return undefined;
@@ -62,10 +63,9 @@ export class DeliveryPartnerMapper {
     };
   }
 
-  private static getAudit(doc: IDeliveryPartner): DeliveryPartnerAuditDocument {
-    return doc as DeliveryPartnerAuditDocument;
+  private static getAudit<T extends DeliveryPartnerAuditFields>(doc: T): T {
+    return doc;
   }
-
   private static getPagination(
     page: number,
     limit: number,
@@ -208,14 +208,14 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toAdminResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
     user: PopulatedDeliveryPartnerUser,
   ): DeliveryPartnerAdminResponseDTO {
     const audit = this.getAudit(doc);
     const location = this.getLocation(doc);
 
     return {
-      id: doc._id.toString(),
+      id: doc.id,
 
       user: this.toUserSummary(user),
 
@@ -275,14 +275,14 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toLocationResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerLocationResponseDTO | null {
     if (doc.currentLat == null || doc.currentLng == null) {
       return null;
     }
 
     return {
-      id: doc._id.toString(),
+      id: doc.id,
       currentLat: doc.currentLat,
       currentLng: doc.currentLng,
       updatedAt: doc.updatedAt.toISOString(),
@@ -294,10 +294,10 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toOnlineStatusResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerOnlineStatusResponseDTO {
     return {
-      id: doc._id.toString(),
+      id: doc.id,
       isOnline: doc.isOnline,
       updatedAt: doc.updatedAt.toISOString(),
     };
@@ -308,10 +308,10 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toAvailabilityResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerAvailabilityResponseDTO {
     return {
-      id: doc._id.toString(),
+      id: doc.id,
       isAvailable: doc.isAvailable,
       updatedAt: doc.updatedAt.toISOString(),
     };
@@ -322,12 +322,12 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toOperationalStatusResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerOperationalStatusResponseDTO {
     const audit = this.getAudit(doc);
 
     return {
-      id: doc._id.toString(),
+      id: doc.id,
 
       isOnline: doc.isOnline,
       isAvailable: doc.isAvailable,
@@ -344,12 +344,12 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toVerificationResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerVerificationResponseDTO {
     const audit = this.getAudit(doc);
 
     return {
-      id: doc._id.toString(),
+      id: doc.id,
 
       isVerified: doc.isVerified,
 
@@ -372,12 +372,12 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toSuspensionResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
   ): DeliveryPartnerSuspensionResponseDTO {
     const audit = this.getAudit(doc);
 
     return {
-      id: doc._id.toString(),
+      id: doc.id,
 
       isSuspended: audit.isSuspended ?? false,
 
@@ -402,11 +402,11 @@ export class DeliveryPartnerMapper {
   // ==========================================
 
   static toReactivationResponse(
-    doc: IDeliveryPartner,
+    doc: DeliveryPartnerEntity,
     reactivatedBy: string,
   ): DeliveryPartnerReactivationResponseDTO {
     return {
-      id: doc._id.toString(),
+      id: doc.id,
 
       isSuspended: false,
 

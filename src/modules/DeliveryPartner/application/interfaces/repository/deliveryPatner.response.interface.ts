@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import type { DeliveryPartnerEntity } from "../../../domain/deliveryPatner.entity.js";
+import type { DeliveryPartnerEntity } from "../../../domain/entity/deliveryPatner.entity.js";
 import type {
   DeliveryPartnerQueryDTO,
   AvailableDeliveryPartnersQueryDTO,
