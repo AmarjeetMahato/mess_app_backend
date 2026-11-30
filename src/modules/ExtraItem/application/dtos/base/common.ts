@@ -34,3 +34,9 @@ export const extraItemStockSchema = z
   .number()
   .int("Stock must be an integer")
   .min(-1, "Stock cannot be less than -1");
+
+export const extraItemIdsSchema = z.object({
+  extraItemIds: z
+    .array(objectIdSchema)
+    .min(1, "At least one extra item ID is required"),
+});
