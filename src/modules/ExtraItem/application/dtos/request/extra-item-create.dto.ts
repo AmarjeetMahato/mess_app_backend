@@ -30,17 +30,13 @@ export const extraItemStockSchema = z.object({
   stock: extraItemStockValueSchema,
 });
 
+// Create extra item
 export const createExtraItemSchema = z.object({
   name: extraItemNameSchema,
   price: extraItemPriceSchema,
-  imageUrl: z
-    .string()
-    .trim()
-    .url("Invalid image URL")
-    .optional()
-    .or(z.literal("")),
+  imageUrl: z.url("Invalid image URL").trim().optional().or(z.literal("")),
   category: extraItemCategorySchema.optional(),
-  stock: extraItemStockSchema.optional(),
+  stock: extraItemStockValueSchema.optional(),
 });
 
 // Bulk stock reduction
